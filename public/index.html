@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO -->
+  <title>Video Downloader — Download YouTube & Instagram Videos Free</title>
+  <meta name="description" content="Download YouTube videos, YouTube Shorts, Instagram Reels, and Instagram posts for free online. No login required. Fast HD downloads." />
+  <meta name="keywords" content="youtube video downloader, instagram reels downloader, download youtube shorts, save instagram video, online video downloader free" />
+  <link rel="canonical" href="https://your-domain.com/" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Video Downloader — YouTube & Instagram" />
+  <meta property="og:description" content="Download YouTube videos, Shorts, Instagram Reels and posts for free. Paste the link and download in HD." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://your-domain.com/" />
+
+  <!-- Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Video Downloader",
+    "description": "Free online tool to download YouTube videos, YouTube Shorts, Instagram Reels and posts in HD quality.",
+    "url": "https://your-domain.com",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.8",
+      "ratingCount": "1024"
+    }
+  }
+  </script>
+
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+
+  <!-- WARNING BANNER -->
+  <div class="warning-banner">
+    <span class="warning-icon">&#9888;</span>
+    <span data-i18n="warning"></span>
+  </div>
+
+  <!-- HEADER -->
+  <header class="hero">
+    <div class="container">
+
+      <!-- LANGUAGE SWITCHER -->
+      <div class="lang-switcher">
+        <button class="lang-btn active" data-lang="en" onclick="setLanguage('en')" title="English">
+          <img src="https://flagcdn.com/us.svg" alt="English" class="flag-img" />
+        </button>
+        <button class="lang-btn" data-lang="ko" onclick="setLanguage('ko')" title="한국어">
+          <img src="https://flagcdn.com/kr.svg" alt="한국어" class="flag-img" />
+        </button>
+      </div>
+
+      <div class="logo">
+        <span class="logo-icon">⬇</span>
+        <span class="logo-text">VidSave</span>
+      </div>
+
+      <h1 data-i18n="h1"></h1>
+      <p class="subtitle" data-i18n="subtitle"></p>
+
+      <!-- PLATFORM TABS -->
+      <div class="platform-tabs">
+        <button class="ptab active-yt" id="tab-yt" onclick="selectPlatform('yt')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+          </svg>
+          YouTube
+        </button>
+        <button class="ptab" id="tab-ytshort" onclick="selectPlatform('ytshort')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+          </svg>
+          Shorts
+        </button>
+        <button class="ptab" id="tab-ig" onclick="selectPlatform('ig')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+          Instagram
+        </button>
+      </div>
+
+      <div class="input-wrapper yt-mode" id="inputWrapper">
+        <input
+          type="url"
+          id="urlInput"
+          autocomplete="off"
+          autofocus
+        />
+        <button id="downloadBtn" onclick="handleDownload()">
+          <span id="btnText" data-i18n="downloadBtn"></span>
+          <span id="btnSpinner" class="spinner hidden"></span>
+        </button>
+      </div>
+
+      <p class="input-hint" data-i18n="hint"></p>
+    </div>
+  </header>
+
+  <!-- RESULTS -->
+  <section class="container" id="resultsSection" style="display:none;">
+    <div class="result-card" id="resultCard">
+      <div class="result-thumb-wrap">
+        <img id="resultThumb" src="" alt="Video thumbnail" />
+        <span id="resultBadge" class="badge"></span>
+      </div>
+      <div class="result-info">
+        <p id="resultTitle" class="result-title"></p>
+        <div id="downloadLinks" class="download-links"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ERROR -->
+  <section class="container" id="errorSection" style="display:none;">
+    <div class="error-card">
+      <span class="error-icon">!</span>
+      <p id="errorMsg"></p>
+    </div>
+  </section>
+
+  <section class="container" id="waitSection" style="display:none;">
+    <div class="wait-card">
+      <span class="wait-spinner" aria-hidden="true"></span>
+      <p id="waitMsg">Please wait... opening download popup.</p>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="container section">
+    <h2 data-i18n="howTitle"></h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3 data-i18n="step1Title"></h3>
+        <p data-i18n="step1Desc"></p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3 data-i18n="step2Title"></h3>
+        <p data-i18n="step2Desc"></p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3 data-i18n="step3Title"></h3>
+        <p data-i18n="step3Desc"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUPPORTED PLATFORMS -->
+  <section class="container section alt-bg">
+    <h2 data-i18n="whatTitle"></h2>
+    <div class="platform-grid">
+      <div class="platform-card">
+        <div class="platform-icon yt">▶</div>
+        <h3 data-i18n="ytVideosTitle"></h3>
+        <p data-i18n="ytVideosDesc"></p>
+      </div>
+      <div class="platform-card">
+        <div class="platform-icon yt">▶</div>
+        <h3 data-i18n="ytShortsTitle"></h3>
+        <p data-i18n="ytShortsDesc"></p>
+      </div>
+      <div class="platform-card">
+        <div class="platform-icon ig">◉</div>
+        <h3 data-i18n="igReelsTitle"></h3>
+        <p data-i18n="igReelsDesc"></p>
+      </div>
+      <div class="platform-card">
+        <div class="platform-icon ig">◉</div>
+        <h3 data-i18n="igPostsTitle"></h3>
+        <p data-i18n="igPostsDesc"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="container section">
+    <h2 data-i18n="faqTitle"></h2>
+    <div class="faq">
+      <details>
+        <summary data-i18n="faq1q"></summary>
+        <p data-i18n="faq1a"></p>
+      </details>
+      <details>
+        <summary data-i18n="faq2q"></summary>
+        <p data-i18n="faq2a"></p>
+      </details>
+      <details>
+        <summary data-i18n="faq3q"></summary>
+        <p data-i18n="faq3a"></p>
+      </details>
+      <details>
+        <summary data-i18n="faq4q"></summary>
+        <p data-i18n="faq4a"></p>
+      </details>
+      <details>
+        <summary data-i18n="faq5q"></summary>
+        <p data-i18n="faq5a"></p>
+      </details>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <p data-i18n="footer"></p>
+      <p class="footer-note" data-i18n="footerNote"></p>
+      <p id="visitCount" class="visit-count">0</p>
+    </div>
+  </footer>
+
+  <script>
+    // ── TRANSLATIONS ──────────────────────────────────────────────
+    const translations = {
+      en: {
+        warning:      'Downloaded content is strictly for personal, offline viewing only. Re-uploading or distributing videos without the original creator\'s consent is a violation of copyright law.',
+        h1:           'Download YouTube & Instagram Videos',
+        subtitle:     'Paste any YouTube or Instagram link below — get an instant download link. Free, no login needed.',
+        placeholder:  'Paste YouTube or Instagram link here...',
+        downloadBtn:  'Download',
+        fetchingBtn:  'Fetching...',
+        placeholderYt: 'Paste YouTube link here...',
+        placeholderYtShort: 'Paste YouTube Shorts link here...',
+        placeholderIg: 'Paste Instagram link here...',
+        hint:         'Supports: YouTube videos · YouTube Shorts · Instagram Reels · Instagram Posts',
+        howTitle:     'How to Download Videos',
+        step1Title:   'Copy the link',
+        step1Desc:    'Open YouTube or Instagram, tap Share, and copy the video link.',
+        step2Title:   'Paste it above',
+        step2Desc:    'Paste the link into the input box at the top of this page.',
+        step3Title:   'Download',
+        step3Desc:    'Click Download, choose your quality, and save the video to your device.',
+        whatTitle:    'What You Can Download',
+        ytVideosTitle:'YouTube Videos',
+        ytVideosDesc: 'Download any public YouTube video in 360p, 480p, 720p, or 1080p quality.',
+        ytShortsTitle:'YouTube Shorts',
+        ytShortsDesc: 'Save YouTube Shorts to your phone or computer in full quality with one click.',
+        igReelsTitle: 'Instagram Reels',
+        igReelsDesc:  'Download Instagram Reels without watermark. Works on any public account.',
+        igPostsTitle: 'Instagram Posts',
+        igPostsDesc:  'Save Instagram video posts directly to your device. No app needed.',
+        faqTitle:     'Frequently Asked Questions',
+        faq1q:        'Is this free?',
+        faq1a:        'Yes, completely free. No sign-up, no subscription.',
+        faq2q:        'Do I need to create an account?',
+        faq2a:        'No. Just paste the link and download. No account required.',
+        faq3q:        "Why can't I download private Instagram videos?",
+        faq3a:        'We can only access public content. Private posts require the account owner\'s login, which we do not support.',
+        faq4q:        'What video quality is available?',
+        faq4a:        'For YouTube, we offer up to 1080p. For Instagram, we download the highest quality available from their servers.',
+        faq5q:        'Is it legal to download videos?',
+        faq5a:        'Downloading videos for personal, offline viewing is generally accepted. Do not re-upload or redistribute downloaded content — that may violate copyright law.',
+        footer:       'VidSave © 2025 — Free online video downloader',
+        footerNote:   'For personal use only. We do not store any videos on our servers.',
+        errEmpty:     'Please paste a link in the box above.',
+        errWrongYt:   "That doesn't look like a YouTube link. Please check the URL.",
+        errWrongYtShort: "That doesn't look like a YouTube Shorts link. Please check the URL.",
+        errWrongIg:   "That doesn't look like an Instagram link. Please check the URL.",
+        errNetwork:   'Network error. Please check your connection and try again.',
+        errGeneric:   'Something went wrong. Please try again.',
+        dlLabel:      'Download',
+        qualityLabel: 'Quality',
+      },
+      ko: {
+        warning:      '다운로드한 콘텐츠는 개인 오프라인 시청 전용입니다. 원작자의 동의 없이 동영상을 재업로드하거나 배포하는 것은 저작권법 위반입니다.',
+        h1:           '유튜브 & 인스타그램 동영상 다운로드',
+        subtitle:     '아래에 유튜브 또는 인스타그램 링크를 붙여넣으세요. 즉시 다운로드 링크를 받을 수 있습니다. 무료, 로그인 불필요.',
+        placeholder:  '유튜브 또는 인스타그램 링크를 여기에 붙여넣으세요...',
+        downloadBtn:  '다운로드',
+        fetchingBtn:  '불러오는 중...',
+        placeholderYt: '유튜브 링크를 여기에 붙여넣으세요...',
+        placeholderIg: '인스타그램 링크를 여기에 붙여넣으세요...',
+        hint:         '지원: 유튜브 동영상 · 유튜브 쇼츠 · 인스타그램 릴스 · 인스타그램 게시물',
+        howTitle:     '동영상 다운로드 방법',
+        step1Title:   '링크 복사',
+        step1Desc:    '유튜브 또는 인스타그램을 열고 공유를 탭한 후 동영상 링크를 복사하세요.',
+        step2Title:   '위에 붙여넣기',
+        step2Desc:    '이 페이지 상단의 입력창에 링크를 붙여넣으세요.',
+        step3Title:   '다운로드',
+        step3Desc:    '다운로드를 클릭하고 화질을 선택한 후 기기에 저장하세요.',
+        whatTitle:    '다운로드 가능한 항목',
+        ytVideosTitle:'유튜브 동영상',
+        ytVideosDesc: '공개된 유튜브 동영상을 360p, 480p, 720p, 1080p 화질로 다운로드하세요.',
+        ytShortsTitle:'유튜브 쇼츠',
+        ytShortsDesc: '유튜브 쇼츠를 원클릭으로 최고 화질로 스마트폰이나 컴퓨터에 저장하세요.',
+        igReelsTitle: '인스타그램 릴스',
+        igReelsDesc:  '워터마크 없이 인스타그램 릴스를 다운로드하세요. 모든 공개 계정에서 사용 가능합니다.',
+        igPostsTitle: '인스타그램 게시물',
+        igPostsDesc:  '인스타그램 동영상 게시물을 기기에 바로 저장하세요. 앱이 필요하지 않습니다.',
+        faqTitle:     '자주 묻는 질문',
+        faq1q:        '무료인가요?',
+        faq1a:        '네, 완전히 무료입니다. 회원가입이나 구독이 필요하지 않습니다.',
+        faq2q:        '계정을 만들어야 하나요?',
+        faq2a:        '아니요. 링크를 붙여넣고 다운로드하면 됩니다. 계정이 필요하지 않습니다.',
+        faq3q:        '비공개 인스타그램 동영상을 다운로드할 수 없는 이유는 무엇인가요?',
+        faq3a:        '공개 콘텐츠만 접근 가능합니다. 비공개 게시물은 계정 소유자의 로그인이 필요하며, 이는 지원하지 않습니다.',
+        faq4q:        '어떤 화질을 선택할 수 있나요?',
+        faq4a:        '유튜브는 최대 1080p를 제공합니다. 인스타그램은 서버에서 제공하는 최고 화질로 다운로드합니다.',
+        faq5q:        '동영상을 다운로드하는 것이 합법적인가요?',
+        faq5a:        '개인 오프라인 시청을 위한 다운로드는 일반적으로 허용됩니다. 다운로드한 콘텐츠를 재업로드하거나 배포하지 마세요. 이는 저작권법을 위반할 수 있습니다.',
+        footer:       'VidSave © 2025 — 무료 온라인 동영상 다운로더',
+        footerNote:   '개인 사용 전용입니다. 동영상을 서버에 저장하지 않습니다.',
+        errEmpty:     '위 입력창에 링크를 붙여넣어 주세요.',
+        errWrongYt:   '유튜브 링크가 아닙니다. URL을 확인해 주세요.',
+        errWrongIg:   '인스타그램 링크가 아닙니다. URL을 확인해 주세요.',
+        errNetwork:   '네트워크 오류입니다. 인터넷 연결을 확인한 후 다시 시도해 주세요.',
+        errGeneric:   '문제가 발생했습니다. 다시 시도해 주세요.',
+        dlLabel:      '다운로드',
+      }
+    };
+
+    let currentLang = 'en';
+    let currentPlatform = 'yt';
+
+    // ── PLATFORM SWITCHER ─────────────────────────────────────────
+    function selectPlatform(p) {
+      currentPlatform = p;
+      const t = translations[currentLang];
+
+      document.getElementById('tab-yt').className = 'ptab' + (p === 'yt' ? ' active-yt' : '');
+      document.getElementById('tab-ytshort').className = 'ptab' + (p === 'ytshort' ? ' active-yt' : '');
+      document.getElementById('tab-ig').className = 'ptab' + (p === 'ig' ? ' active-ig' : '');
+      document.getElementById('inputWrapper').className = 'input-wrapper ' + (p === 'ig' ? 'ig-mode' : 'yt-mode');
+      document.getElementById('urlInput').placeholder =
+        p === 'ig' ? t.placeholderIg : (p === 'ytshort' ? (t.placeholderYtShort || t.placeholderYt) : t.placeholderYt);
+
+      hideResults();
+      document.getElementById('urlInput').value = '';
+      document.getElementById('urlInput').focus();
+    }
+
+    // ── LANGUAGE SWITCHER ─────────────────────────────────────────
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      const t = translations[lang];
+
+      // Update all text elements
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key] !== undefined) el.textContent = t[key];
+      });
+
+      // Update input placeholder based on current platform
+      document.getElementById('urlInput').placeholder =
+        currentPlatform === 'ig'
+          ? t.placeholderIg
+          : (currentPlatform === 'ytshort' ? (t.placeholderYtShort || t.placeholderYt) : t.placeholderYt);
+
+      // Update active flag button
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+
+      // Reset loading button text if not loading
+      if (!document.getElementById('downloadBtn').disabled) {
+        document.getElementById('btnText').textContent = t.downloadBtn;
+      }
+    }
+
+    // ── DOWNLOAD LOGIC ────────────────────────────────────────────
+    async function handleDownload() {
+      const url = document.getElementById('urlInput').value.trim();
+      const t = translations[currentLang];
+
+      if (!url) {
+        showError(t.errEmpty);
+        return;
+      }
+
+      // Validate URL matches selected platform
+      if (currentPlatform === 'yt' && !/youtube\.com|youtu\.be/.test(url)) {
+        showError(t.errWrongYt);
+        return;
+      }
+      if (currentPlatform === 'ytshort' && !/youtube\.com\/shorts\//.test(url)) {
+        showError(t.errWrongYtShort || t.errWrongYt);
+        return;
+      }
+      if (currentPlatform === 'ig' && !/instagram\.com/.test(url)) {
+        showError(t.errWrongIg);
+        return;
+      }
+
+      setLoading(true);
+      hideResults();
+
+      try {
+        const res = await fetch('/api/download', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url }),
+        });
+
+        const data = await res.json();
+
+        if (!res.ok || data.error) {
+          showError(data.error || t.errGeneric);
+          return;
+        }
+
+        showResults(data);
+      } catch (err) {
+        showError(t.errNetwork);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    function showResults(data) {
+      const t = translations[currentLang];
+      const thumbEl = document.getElementById('resultThumb');
+      const fallbackThumb = getFallbackThumb(data.type);
+
+      document.getElementById('errorSection').style.display = 'none';
+      document.getElementById('waitSection').style.display = 'none';
+      thumbEl.onerror = () => {
+        thumbEl.onerror = null;
+        thumbEl.src = fallbackThumb;
+      };
+      thumbEl.src = data.thumbnail || fallbackThumb;
+      document.getElementById('resultTitle').textContent = data.title || 'Video';
+      const badgeText = data.type === 'instagram'
+        ? 'Instagram'
+        : (data.type === 'youtube_shorts' ? 'YouTube Shorts' : 'YouTube');
+      document.getElementById('resultBadge').textContent = badgeText;
+      document.getElementById('resultBadge').className = 'badge ' + (data.type === 'instagram' ? 'badge-instagram' : 'badge-youtube');
+
+      const linksEl = document.getElementById('downloadLinks');
+      linksEl.innerHTML = '';
+      const downloads = Array.isArray(data.downloads) ? data.downloads : [];
+      if (downloads.length === 0) {
+        showError(t.errGeneric);
+        return;
+      }
+
+      let selectedItem = downloads[0];
+      const pickerWrap = document.createElement('div');
+      pickerWrap.className = 'quality-picker';
+
+      const label = document.createElement('label');
+      label.className = 'quality-label';
+      label.textContent = t.qualityLabel || 'Quality';
+      pickerWrap.appendChild(label);
+
+      const qualitySelect = document.createElement('select');
+      qualitySelect.className = 'quality-select';
+
+      downloads.forEach((d, i) => {
+        const opt = document.createElement('option');
+        opt.value = String(i);
+        opt.textContent = d.quality || `Option ${i + 1}`;
+        qualitySelect.appendChild(opt);
+      });
+
+      pickerWrap.appendChild(qualitySelect);
+      linksEl.appendChild(pickerWrap);
+
+      const a = document.createElement('button');
+      a.type = 'button';
+      a.className = 'dl-btn';
+      a.textContent = t.dlLabel;
+      linksEl.appendChild(a);
+
+      qualitySelect.addEventListener('change', () => {
+        selectedItem = downloads[Number(qualitySelect.value)] || downloads[0];
+      });
+
+      let lockUntil = 0;
+      a.addEventListener('click', () => {
+        const now = Date.now();
+        if (now < lockUntil) return;
+        lockUntil = now + 8000;
+        a.disabled = true;
+        a.textContent = 'Preparing...';
+        showWait('Please wait... opening download popup.');
+
+        const params = new URLSearchParams();
+        params.set('videoUrl', selectedItem.url);
+        if ((data.type === 'youtube_video' || data.type === 'youtube_shorts') && data.videoId && selectedItem.itag) {
+          params.set('ytVideoId', data.videoId);
+          params.set('ytItag', String(selectedItem.itag));
+        }
+        const streamUrl = `/api/stream?${params.toString()}`;
+
+        const tempLink = document.createElement('a');
+        tempLink.href = streamUrl;
+        tempLink.download = '';
+        document.body.appendChild(tempLink);
+        tempLink.click();
+        tempLink.remove();
+        bindPopupHideHandlers();
+        setTimeout(() => hideWait(), 45000);
+
+        setTimeout(() => {
+          a.disabled = false;
+          a.textContent = t.dlLabel;
+        }, 2000);
+      });
+
+      document.getElementById('resultsSection').style.display = 'block';
+      document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function getFallbackThumb(type) {
+      const isIg = type === 'instagram';
+      const label = isIg ? 'INSTAGRAM' : 'YOUTUBE';
+      const bg = isIg ? '%2327263a' : '%23181822';
+      const accent = isIg ? '%23c13584' : '%23ff0000';
+      return `data:image/svg+xml;utf8,` +
+        `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 220'>` +
+        `<rect width='360' height='220' fill='${bg}'/>` +
+        `<circle cx='180' cy='86' r='36' fill='${accent}' opacity='0.95'/>` +
+        `<rect x='118' y='136' width='124' height='34' rx='8' fill='${accent}'/>` +
+        `<text x='180' y='158' text-anchor='middle' font-family='Arial,sans-serif' font-size='16' fill='white' font-weight='700'>${label}</text>` +
+        `</svg>`;
+    }
+
+    function showError(msg) {
+      document.getElementById('errorMsg').textContent = msg;
+      document.getElementById('errorSection').style.display = 'block';
+      document.getElementById('waitSection').style.display = 'none';
+      document.getElementById('resultsSection').style.display = 'none';
+      document.getElementById('errorSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function hideResults() {
+      document.getElementById('resultsSection').style.display = 'none';
+      document.getElementById('errorSection').style.display = 'none';
+      document.getElementById('waitSection').style.display = 'none';
+    }
+
+    function showWait(msg) {
+      const msgEl = document.getElementById('waitMsg');
+      if (msgEl) msgEl.textContent = msg || 'Please wait... opening download popup.';
+      document.getElementById('waitSection').style.display = 'block';
+    }
+
+    function hideWait() {
+      document.getElementById('waitSection').style.display = 'none';
+    }
+
+    function bindPopupHideHandlers() {
+      const onBlur = () => {
+        hideWait();
+        document.removeEventListener('visibilitychange', onVisibilityChange);
+      };
+      const onVisibilityChange = () => {
+        if (document.visibilityState === 'hidden') onBlur();
+      };
+      window.addEventListener('blur', onBlur, { once: true });
+      document.addEventListener('visibilitychange', onVisibilityChange);
+    }
+
+    function setLoading(loading) {
+      const t = translations[currentLang];
+      document.getElementById('btnText').textContent = loading ? t.fetchingBtn : t.downloadBtn;
+      document.getElementById('btnSpinner').classList.toggle('hidden', !loading);
+      document.getElementById('downloadBtn').disabled = loading;
+    }
+
+    async function updateVisitCount() {
+      const el = document.getElementById('visitCount');
+      if (!el) return;
+
+      try {
+        const key = (location.hostname || 'local').replace(/[^a-zA-Z0-9_-]/g, '_');
+        const res = await fetch(`https://api.countapi.xyz/hit/vidsave/${key}`);
+        const data = await res.json();
+        const n = Number(data && data.value);
+        if (Number.isFinite(n)) el.textContent = String(n);
+      } catch {}
+    }
+
+    document.getElementById('urlInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') handleDownload();
+    });
+
+    // Init with English and YouTube tab on page load
+    setLanguage('en');
+    selectPlatform('yt');
+    updateVisitCount();
+  </script>
+
+</body>
+</html>

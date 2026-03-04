@@ -1,0 +1,13 @@
+{
+  "name": "vidsave",
+  "version": "1.0.0",
+  "description": "Free YouTube and Instagram video downloader",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@distube/ytdl-core": "^4.16.12",
+    "express": "^4.21.2"
+  }
+}
